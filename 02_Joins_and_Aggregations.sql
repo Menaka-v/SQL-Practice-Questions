@@ -1,24 +1,24 @@
 # Joins and aggregations
 
 -- 1. How do you fetch records from the `Orders` table that do not have a matching record in the `Customers` table? Show the SQL query.
-select o.* from orders o left join customers c on o.item_id=c.item_id
-where c.item_id is null;
+select o.* from orders o left join customers c on o.customer_id=c.customer_id
+where c.customer_id is null;
 
 -- 2. Retrieve the names of employees who work in the 'IT' department using an `INNER JOIN` between `Employees` and `Departments` tables.
 select e.employee_name from employees e inner join department d on e.emp_id=d.emp_id
 where d.department_name='IT';
 
 -- 3. How do you perform a `LEFT JOIN` and filter out rows where the right tables primary key is `NULL`? What does this achieve?
-select l.* from left_table l left join right_table r on l.customer_id=r.custoemr_id
+select l.* from left_table l left join right_table r on l.customer_id=r.customer_id
 where r.customer_id is null; #finds missing values from right table and gives null rows this is display that is achieved
 
 -- 4. Find all customers who have placed more than 3 orders using a `GROUP BY`, `HAVING`, and a join between `Customers` and `Orders`.
-select c.* from customer c inner join orders o on c.cust_id=o.cust_id
-group by o.cust_id
+select c.cust_id, c.cust_name from customer c inner join orders o on c.cust_id=o.cust_id
+group by c.cust_id, c.cust_name
 having count(o.order_id)>3;
 
 -- 5. Retrieve all employees who earn more than their direct managers using a self-join.
-select e1.name as "Employee",e1.salary as "Employee salary",e2.name as "Manager salary",e2.salary as "Manager salary" 
+select e1.name as "Employee",e1.salary as "Employee Name",e2.name as "Manager salary",e2.salary as "Manager salary" 
 from Employee e1 join Employee e2 
 on e1.manager_id = e2.emp_id
 where e1.salary > e2.salary;
@@ -34,7 +34,7 @@ select d.dep_name from department d left join employee e
 on d.dep_id = e.dep_id
 group by d.dep_id, d.dep_name
 having count(*) =
-(select max(Emp_count) from (select count(*) as "Emp_count" from department 
+(select max(Emp_count) from (select count(*) as "Emp_count" from employee
 group by dep_id) as "dept_count" );
 
 -- 8. Write a query using a `CROSS JOIN` between a `Colors` table and a `Sizes` table to generate all possible product combinations.
