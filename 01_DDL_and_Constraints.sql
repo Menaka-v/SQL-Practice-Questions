@@ -10,9 +10,6 @@ create table products (price int check(price>0));
 create table department (dept_id int AUTO_INCREMENT primary key);
 
 -- 4. Write a statement to add a foreign key constraint to an existing `Orders` table that references the `Customers` table.
-create table orders(cust_id int unique)
-foreign key (cust_id) references customers  (cust_id) #normally this is done when table structure creation to alter existing is what is asked its in down
-(OR)
 alter table orders
 add Constraint fk_orders_customers
 foreign key (cust_id)
@@ -33,12 +30,12 @@ create table Users(Status varchar(50) default ('Active'));
  On delete cascade - deletes the matching child rows when parent rows are deleted
  Create table child_table (column1 dtype,
                            column2 dtype,
-                           foreign key (column1) references parent_table(column1) on delete cascade;
+                           foreign key (column1) references parent_table(column1)) on delete cascade;
                            
  On delete set null - Sets the matching child row as null when parent rows are deleted (only FK column values set to NULL)
  Create table child_table(column1 dtype,
 						  column2 dtype,
-                          foreign key(column1) references parent_table(column1) on delete set null;
+                          foreign key(column1) references parent_table(column1)) on delete set null;
 
 -- 8. How do you modify an existing table to add a `CHECK` constraint ensuring an `age` column is 18 or older?
 alter table employees
@@ -50,7 +47,7 @@ create table orders (order_date date default curdate());
 
 -- 10. How do you drop a constraint from a table in SQL? Write the DDL syntax.
 alter table employee
-drop constraint age;
+drop constraint emp_age;
 
 -- 11. Create a `Users` table where the `phone_number` column allows `NULL` values, but if a value is provided, it must be unique.
 create table users (phone_no int unique);
@@ -108,8 +105,8 @@ Add constraint stud_unique_name
 unique(first_name, last_name);
 
 -- 20. What happens if you try to insert a `NULL` value into a column defined with a `DEFAULT` constraint versus a `NOT NULL` constraint?
-  If we try to insert a null value into a default column, it will usually accept it. Because it takes it as a word. Not as an actual null But if we try to insert a null value, 
-  the word null inside a nut null column, it will give error
+  If you insert an explicit NULL into a column with only a DEFAULT constraint, the database accepts it and stores NULL instead of the default value, because the default is only used when no value is provided for that column. 
+	However, if you insert NULL into a column with a NOT NULL constraint, the database rejects it and throws an error.
 
 -- 21. Create a '`Payments`' table where '`payment_id`' is the primary key and `amount` must be non-null and greater than zero.
 create table payments (payment_id int primary key,amount int not null check (amount>0));
@@ -117,8 +114,8 @@ create table payments (payment_id int primary key,amount int not null check (amo
 -- 22. How do you create a table as a copy of another tables structure including constraints?
 create table copy_employees
 like employees;
-#Foreign key constraint can't be copied by this LIKE
+#Foreign key constraint cant be copied by this LIKE
 
 -- 23. Write a DDL statement to drop a foreign key constraint without dropping the actual table or column.
 alter table employee 
-drop constraint dep_id; #may be foreign key constraint mentioned inside query
+drop foreign key dep_id;
