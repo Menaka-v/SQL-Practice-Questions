@@ -6,7 +6,14 @@
 # Q1 – ROW_NUMBER()
 -- Write a query to assign a unique sequential number to each employee based on their salary, from highest to lowest, within each department.
 select *, row_number() over (partition by department order by salary desc) from Employees;
-                              
+
+# Q from interview questions
+-- 37. Retrieve the top 3 highest-paid employees from each department using a correlated subquery or window functions.
+select * from (select emp_name, department, salary,
+         rank() over (partition by department order by salary desc) as emp_rank
+from employees) as ranked
+where emp_rank <= 3;
+  
 # Q2 – RANK()
 -- Write a query to rank employees based on their salary, from highest to lowest, within each department. Employees with the same salary should receive the same rank.
 select *, rank() over ( partition by department order by salary desc) from Employees;
@@ -47,7 +54,7 @@ select emp_name, salary, LAG(salary, 1) over (partition by department order by s
 
 # Q10 – LEAD()
 -- Display each employees salary along with the salary of the next employee within the same department, ordered by salary from lowest to highest.
-select emp_name, salary, LEAD(salary, 1) over (partition by department order by salary asc) from EMployees;
+select emp_name, salary, LEAD(salary, 1) over (partition by department order by salary asc) from Employees;
 
 # Q11 – FIRST_VALUE()
 -- Display each employees salary along with the highest salary in their respective department.
@@ -55,7 +62,7 @@ select emp_name, salary, First_value(salary) over (partition by department order
 
 # Q12 – LAST_VALUE()
 -- Display each employees salary along with the lowest salary in their respective department.
-select emp_name, salary, Last_value(salary) over (partition by department order by salary desc rows between unbounded preceeding and unbounded following) from Employees;
+select emp_name, salary, Last_value(salary) over (partition by department order by salary desc rows between unbounded preceding and unbounded following) from Employees;
 
 # Q13 – NTH_VALUE()
 -- Display each employees salary along with the second-highest salary in their respective department.
