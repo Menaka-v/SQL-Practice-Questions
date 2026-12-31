@@ -1,22 +1,27 @@
 # SQL Practice Questions
 
-This repository contains my solutions to 50 SQL practice questions, along with additional practice on SQL window functions.
+A collection of SQL practice questions and my query solutions, organized by learning level.
 
-## Repository Structure
+## Repository structure
 
-- **Questions/** – Original SQL practice questions.
-- **Solutions/** – My SQL solutions organised by topic.
+### Beginner
+Practice material from the beginning of my SQL learning journey:
 
-## Topics Covered
+- [Questions (PDF)](Beginner/Questions.pdf)
+- [Query answers](Beginner/Query_Answers.sql)
 
-- DDL and Constraints
-- Joins and Aggregations
-- Subqueries
-- Window Functions
+### Intermediate-advanced
+A set of 50 interview-style SQL questions and 14 window-function exercises, with solutions organized by topic:
 
-## Tools Used
+- [Questions](Intermediate-advanced/00_Questions.md)
+- [DDL and Constraints](Intermediate-advanced/01_DDL_and_Constraints.sql)
+- [Joins and Aggregations](Intermediate-advanced/02_Joins_and_Aggregations.sql)
+- [Subqueries](Intermediate-advanced/03_Subqueries.sql)
+- [Window Functions](Intermediate-advanced/04_Window_Functions.sql)
+
+## Tools
 
 - MySQL
 - MySQL Workbench
 
-This repository documents my SQL learning journey, including practice queries, corrections, and additional exercises.
+This repository documents my SQL learning journey, from beginner practice to intermediate and advanced topics.
