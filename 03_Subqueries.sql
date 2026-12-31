@@ -7,18 +7,18 @@ where e1.salary > ( select avg(e2.salary) from employee e2
 					where e2.department = e1.department );
 
 -- 2. Write a query to find the second highest salary from an `Employee` table without using `LIMIT` or `TOP`.
-select salary from employees order by salary desc offset 1 this can be used only with limit withput limit use nested query method ie >>
+# select salary from employees order by salary desc offset 1 this can be used only with limit without limit use nested query method ie >>
 select max(salary) from employee 
 where salary<(select max(salary) from employee);
 
 -- 3. What is the difference between `ON DELETE CASCADE` and `ON DELETE SET NULL` when defining a foreign key? Provide DDL code for both.
- On delete is for telling SQL what to do with the child rows when parents rows are deleted 
- On delete cascade - deletes the matching child rows when parent rows are deleted
+ -- On delete is for telling SQL what to do with the child rows when parents rows are deleted 
+ -- On delete cascade - deletes the matching child rows when parent rows are deleted
  Create table child_table (column1 dtype,
                            column2 dtype,
                            foreign key (column1) references parent_table(column1) on delete cascade;
                            
- On delete set null - Sets the matching child row as null when parent rows are deleted (only FK column values set to NULL)
+ -- On delete set null - Sets the matching child row as null when parent rows are deleted (only FK column values set to NULL)
  Create table child_table(column1 dtype,
 						  column2 dtype,
                           foreign key(column1) references parent_table(column1) on delete set null;
@@ -32,8 +32,8 @@ select * from employees
 where dep_id in ( select dep_id from department where location='New York');
 
 -- 5. Fetch the employee details who have the minimum salary in the entire company using a nested subquery.
-select * from employee 
-where salary=min(salary); 
+# select * from employee 
+# where salary=min(salary); 
 #one method it tried but wrong this one because it cant calculate it here it needs to be calculated separatly
 select * from employee
 where salary=(select min(salary) from employee); #if all details in one tale 
